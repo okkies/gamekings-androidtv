@@ -44,13 +44,13 @@ Je hebt een tv of kastje nodig met **Android TV of Google TV, Android 8 of nieuw
 
 1. Open op de tv de **Play Store**, zoek **Downloader** (van AFTVnews) en installeer hem.
 2. Open Downloader een keer en sta toegang tot bestanden toe als hij erom vraagt.
-3. Open de **Instellingen** van de tv en zoek **Onbekende apps installeren** (vaak onder **Apps** → **Beveiliging en
-   beperkingen**, of onder **Privacy**).
+3. Open de **Instellingen** van de tv en zoek **Onbekende bronnen** of **Onbekende apps installeren** (vaak onder
+   **Apps** → **Beveiliging en beperkingen**, of onder **Privacy**).
 4. Zet **Downloader** in die lijst aan. Sommige tv's tonen dit pas als je de ontwikkelaarsopties aanzet: **Instellingen** →
-   **Systeem** → **Over**, en druk dan zeven keer op OK bij **Build van Android TV-besturingssysteem**.
-5. Ga terug naar Downloader en typ dit adres:
+   **Systeem** → **Over**, en druk dan zeven keer op OK bij **OS-build van Android TV**.
+5. Ga terug naar Downloader, open de balk bovenaan en typ dit adres:
    `github.com/okkies/gamekings-androidtv/releases/latest/download/gamekings-tv.apk`
-6. Druk op **Go** en wacht tot hij klaar is.
+6. Druk op **Load** (of **Go**) en wacht tot hij klaar is.
 7. Kies **Installeren** en daarna **Openen**.
 
 Het is gelukt als je de melding over de kat ziet, en daarna het startscherm met afleveringen.

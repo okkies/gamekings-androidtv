@@ -44,13 +44,13 @@ You need a TV or box with **Android TV or Google TV, Android 8 or newer**. Fire 
 
 1. On the TV, open the **Play Store**, search for **Downloader** (by AFTVnews) and install it.
 2. Open Downloader once and allow access to files if it asks.
-3. Open the TV's **Settings** and search the menus for **Install unknown apps** (often under **Apps** → **Security &
-   restrictions**, or under **Privacy**).
+3. Open the TV's **Settings** and search the menus for **Unknown sources** or **Install unknown apps** (often under
+   **Apps** → **Security & Restrictions**, or under **Privacy**).
 4. Turn **Downloader** on in that list. Some TVs only show it after you unlock the developer options: **Settings** →
    **System** → **About**, then press OK seven times on **Android TV OS build**.
-5. Go back to Downloader and type this address:
+5. Go back to Downloader, open the bar at the top and type this address:
    `github.com/okkies/gamekings-androidtv/releases/latest/download/gamekings-tv.apk`
-6. Press **Go** and wait for the download.
+6. Press **Load** (or **Go**) and wait for the download.
 7. Choose **Install**, then **Open**.
 
 It worked when you see the note about the cat, followed by the home screen with episodes.
