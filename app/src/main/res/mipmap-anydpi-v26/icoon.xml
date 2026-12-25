@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- De gele G van Gamekings (uit hun favicon ms-icon-310x310, 19-12-2026). Merk van Gamekings. -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/icoon_achter" />
+    <foreground android:drawable="@mipmap/icoon_voor" />
+</adaptive-icon>

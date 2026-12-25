@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Player choice: which apps open a YouTube link (Android 11+ package visibility). -->
+    <queries>
+        <package android:name="com.google.android.youtube.tv" />
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="https" android:host="www.youtube.com" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" android:host="www.twitch.tv" />
+        </intent>
+    </queries>
+
+    <uses-feature android:name="android.software.leanback" android:required="false" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+
+    <application
+        android:name=".GamekingsApp"
+        android:label="Gamekings"
+        android:icon="@mipmap/icoon_blok"
+        android:banner="@drawable/banner_blok"
+        android:theme="@style/Gamekings"
+        android:allowBackup="false"
+        android:supportsRtl="false"
+        android:usesCleartextTraffic="false">
+
+        <activity
+            android:name=".HoofdActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="landscape"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout|uiMode|density" />
+
+        <activity android:name=".AfleveringPagina" android:exported="false"/>
+        <activity android:name=".PodcastActivity" android:exported="false"/>
+        <activity android:name=".SleutelActivity" android:exported="false"/>
+        <activity android:name=".VraagActivity" android:exported="false"/>
+        <activity android:name=".FotoActivity" android:exported="false"/>
+        <!-- Launcher entries: one activity-alias per logo, exactly one enabled (see Iconen). -->
+        <activity-alias
+            android:name=".IcoonBlok"
+            android:targetActivity=".HoofdActivity"
+            android:exported="true"
+            android:enabled="true"
+            android:icon="@mipmap/icoon_blok"
+            android:banner="@drawable/banner_blok">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".IcoonHuidig"
+            android:targetActivity=".HoofdActivity"
+            android:exported="true"
+            android:enabled="false"
+            android:icon="@mipmap/icoon"
+            android:banner="@drawable/banner">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".IcoonScript"
+            android:targetActivity=".HoofdActivity"
+            android:exported="true"
+            android:enabled="false"
+            android:icon="@mipmap/icoon_script"
+            android:banner="@drawable/banner_script">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".IcoonBlokGeel"
+            android:targetActivity=".HoofdActivity"
+            android:exported="true"
+            android:enabled="false"
+            android:icon="@mipmap/icoon_blokgeel"
+            android:banner="@drawable/banner_blokgeel">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity
+            android:name=".LijstActivity"
+            android:exported="false"
+            android:screenOrientation="landscape"
+            android:windowSoftInputMode="adjustNothing"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout|uiMode|density" />
+
+        <activity
+            android:name=".SpelerActivity"
+            android:exported="false"
+            android:screenOrientation="landscape"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout|uiMode|density" />
+
+        <activity
+            android:name=".InlogActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity android:name=".Paneel" android:exported="false" android:screenOrientation="landscape" />
+        <activity android:name=".GeenAccountActivity" android:exported="false" android:screenOrientation="landscape" />
+        <activity android:name=".SteunActivity" android:exported="false" android:screenOrientation="landscape" />
+        <activity android:name=".InstellingenActivity" android:exported="false" android:screenOrientation="landscape" />
+        <activity android:name=".VaultActivity" android:exported="false" android:screenOrientation="landscape" />
+        <activity android:name=".NaAfleveringActivity" android:exported="false" android:screenOrientation="landscape" />
+        <activity android:name=".NieuwsActivity" android:exported="false" android:screenOrientation="landscape" />
+        <activity android:name=".ArtikelActivity" android:exported="false" android:screenOrientation="landscape" />
+        <activity android:name=".GrapActivity" android:exported="false" android:screenOrientation="landscape" />
+        <activity android:name=".SpelerKeuzeActivity" android:exported="false" android:screenOrientation="landscape" />
+        <activity android:name=".IcoonKeuzeActivity" android:exported="false" android:screenOrientation="landscape" />
+        <activity android:name=".YtSpelerActivity" android:exported="false" android:screenOrientation="landscape"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout|uiMode|density" />
+        <receiver android:name=".InstallatieOntvanger" android:exported="false" />
+    </application>
+</manifest>

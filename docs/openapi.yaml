@@ -1,0 +1,725 @@
+# Generated from Catalogus.kt by CatalogusTest (GK_SCHRIJF_OPENAPI=1). Do not edit by hand.
+openapi: 3.0.3
+info:
+  title: Gamekings TV local API
+  version: "0.3.10"
+  description: "LAN only, off until paired. POST /koppel with the code shown on the tv gives a token; every other call needs Authorization: Bearer <token>. Each action is exactly one button or setting in the app."
+servers:
+  - url: http://{tv}:8484
+    variables:
+      tv: { default: tv.local, description: IP address of the tv }
+components:
+  securitySchemes:
+    token: { type: http, scheme: bearer }
+security:
+  - token: []
+paths:
+  /gezond:
+    get: { summary: Health and version, security: [], responses: { '200': { description: ok } } }
+  /koppel:
+    post:
+      summary: Pair with the 6-digit code from Instellingen → AI-koppeling
+      security: []
+      requestBody: { content: { application/json: { schema: { type: object, properties: { code: { type: string } }, required: [code] } } } }
+      responses: { '200': { description: token }, '401': { description: wrong or expired code } }
+  /acties:
+    get: { summary: The action list with parameters, responses: { '200': { description: ok } } }
+  /bedien:
+    post: { summary: Run one action as {actie, parameters}, the shape the index MCP sends, responses: { '200': { description: ok } } }
+  /status:
+    get: { summary: Same as action status, responses: { '200': { description: ok } } }
+  /actie/sleutel_openen:
+    post:
+      operationId: sleutel_openen
+      summary: "Koppel of verwijder een eigen sleutel op de tv."
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                dienst: { type: string, description: "dienst (keuze)", enum: ["gemini", "merch"] }
+              required: [dienst]
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/sleutel_wissen:
+    post:
+      operationId: sleutel_wissen
+      summary: "Bevestig het wissen op de tv."
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/zet_vragen:
+    post:
+      operationId: zet_vragen
+      summary: "Vragen met Gemini toestaan."
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                aan: { type: string, description: "aan of uit (aan_uit)" }
+              required: [aan]
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/zet_merch:
+    post:
+      operationId: zet_merch
+      summary: "Een merchfoto laten maken."
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                aan: { type: string, description: "aan of uit (aan_uit)" }
+              required: [aan]
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/vraag_openen:
+    post:
+      operationId: vraag_openen
+      summary: "Vraag het Gamekings openen."
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/vraag_stellen:
+    post:
+      operationId: vraag_stellen
+      summary: "Verwerk de ingevoerde vraag."
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/vraag_spreken:
+    post:
+      operationId: vraag_spreken
+      summary: "Open spraakinvoer."
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/ongedaan:
+    post:
+      operationId: ongedaan
+      summary: "Maak de laatste vraag ongedaan."
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/merch_foto:
+    post:
+      operationId: merch_foto
+      summary: "Maak een foto van het getoonde artikel."
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/status:
+    post:
+      operationId: status
+      summary: "Wat er nu speelt: item, titel, positie en duur in ms, of het speelt."
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/zoek_resultaten:
+    post:
+      operationId: zoek_resultaten
+      summary: "Zoek afleveringen en Vault-video's; geeft items terug zonder het scherm te wisselen."
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                q: { type: string, description: "zoekwoorden (tekst)" }
+                bron: { type: string, description: "waar zoeken (keuze)", enum: ["alle", "site", "vault"] }
+              required: [q]
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/vault_lijst:
+    post:
+      operationId: vault_lijst
+      summary: "Nieuwste Vault-video's, of één reeks."
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reeks: { type: string, description: "naam van de reeks (tekst)" }
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/kijkstand:
+    post:
+      operationId: kijkstand
+      summary: "Waar je gebleven was, per item (ook van andere tv's)."
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/live_status:
+    post:
+      operationId: live_status
+      summary: "Is Gamekings nu live, en met welke stream."
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/instellingen_lijst:
+    post:
+      operationId: instellingen_lijst
+      summary: "Alle instellingen met hun huidige waarde."
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/open_scherm:
+    post:
+      operationId: open_scherm
+      summary: "Open een scherm van de app."
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                scherm: { type: string, description: "welk scherm (keuze)", enum: ["start", "podcast", "vault", "zoeken", "instellingen", "steun", "account", "nieuws"] }
+              required: [scherm]
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/zoek:
+    post:
+      operationId: zoek
+      summary: "Open Zoeken met deze zoekwoorden."
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                q: { type: string, description: "zoekwoorden (tekst)" }
+              required: [q]
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/open_alles:
+    post:
+      operationId: open_alles
+      summary: "Open het rooster van één programma of de hele lijst."
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                categorie: { type: string, description: "WordPress-categorie (3 = alle video's, 14543 = Premium) (getal)" }
+                titel: { type: string, description: "kop (tekst)" }
+              required: [categorie]
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/open_reeks:
+    post:
+      operationId: open_reeks
+      summary: "Open een Vault-reeks."
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reeks: { type: string, description: "naam van de reeks (tekst)" }
+              required: [reeks]
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/terug:
+    post:
+      operationId: terug
+      summary: "Eén scherm terug, zoals de terugknop."
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/reactie_telefoon:
+    post:
+      operationId: reactie_telefoon
+      summary: "Toon een QR naast de video."
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/voorbeeld:
+    post:
+      operationId: voorbeeld
+      summary: "Kies een voorbeeldvraag."
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                q: { type: string, description: "vraag (tekst)" }
+              required: [q]
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/telefoon:
+    post:
+      operationId: telefoon
+      summary: "Open de telefoonpagina."
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                plek: { type: string, description: "sectie (tekst)" }
+              required: [plek]
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/aflevering_keuze:
+    post:
+      operationId: aflevering_keuze
+      summary: "Bedien de geopende aflevering."
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                keuze: { type: string, description: "bekeken, later, vorige, volgende, eerder (tekst)" }
+              required: [keuze]
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/maker_tonen:
+    post:
+      operationId: maker_tonen
+      summary: "Toon het kanaal van een maker."
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nr: { type: string, description: "kaartnummer (getal)" }
+              required: [nr]
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/sponsor_tonen:
+    post:
+      operationId: sponsor_tonen
+      summary: "Klap de sponsorregel open of dicht."
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/speel:
+    post:
+      operationId: speel
+      summary: "Speel een item af (aflevering of Vault-video); premium zonder login toont eerst Geen account."
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                item: { type: string, description: "gk:<post-id> of yt:<video-id> (tekst)" }
+                start: { type: string, description: "Start in seconden (getal)" }
+                titel: { type: string, description: "titel (tekst)" }
+              required: [item]
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/pauze:
+    post:
+      operationId: pauze
+      summary: "Pauzeer wat er speelt."
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/verder:
+    post:
+      operationId: verder
+      summary: "Speel verder na een pauze."
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/speel_pauze:
+    post:
+      operationId: speel_pauze
+      summary: "Wissel tussen spelen en pauze (OK op de afstandsbediening)."
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/stop:
+    post:
+      operationId: stop
+      summary: "Stop met kijken; de positie blijft bewaard."
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/spoel:
+    post:
+      operationId: spoel
+      summary: "Spoel vooruit (positief) of terug (negatief)."
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ms: { type: string, description: "aantal milliseconden (getal)" }
+              required: [ms]
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/ga_naar:
+    post:
+      operationId: ga_naar
+      summary: "Spring naar een plek in de aflevering."
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ms: { type: string, description: "positie in milliseconden (getal)" }
+              required: [ms]
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/volgende:
+    post:
+      operationId: volgende
+      summary: "Speel de volgende aflevering in de rij."
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/live_kijken:
+    post:
+      operationId: live_kijken
+      summary: "Open de livestream met de gekozen speler."
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/reacties_tonen:
+    post:
+      operationId: reacties_tonen
+      summary: "Toon de reacties van gamekings.tv bij een aflevering."
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                item: { type: string, description: "gk:<post-id> (tekst)" }
+              required: [item]
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/aanbevelen:
+    post:
+      operationId: aanbevelen
+      summary: "Beveel de aflevering aan in Disqus (één tik, nooit vanzelf)."
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                item: { type: string, description: "gk:<post-id> (tekst)" }
+              required: [item]
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/reactie_omhoog:
+    post:
+      operationId: reactie_omhoog
+      summary: "Stem een reactie omhoog in Disqus."
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reactie: { type: string, description: "Disqus-reactie-id (tekst)" }
+              required: [reactie]
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/disqus_koppelen:
+    post:
+      operationId: disqus_koppelen
+      summary: "Toon de QR om je Disqus-account eenmalig te koppelen."
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/inloggen_openen:
+    post:
+      operationId: inloggen_openen
+      summary: "Open het inlogscherm (formulier); met item start die aflevering na een geslaagde login."
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                item: { type: string, description: "gk:<post-id> (tekst)" }
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/inloggen:
+    post:
+      operationId: inloggen
+      summary: "Sla de Gamekings-login op en test hem; met item start die aflevering daarna."
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                gebruiker: { type: string, description: "e-mail of gebruikersnaam (tekst)" }
+                wachtwoord: { type: string, description: "wachtwoord (tekst)" }
+                item: { type: string, description: "gk:<post-id> (tekst)" }
+              required: [gebruiker, wachtwoord]
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/uitloggen:
+    post:
+      operationId: uitloggen
+      summary: "Wis de Gamekings-login op deze tv."
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/geen_account:
+    post:
+      operationId: geen_account
+      summary: "Toon de QR naar Gamekings Premium (aanmelden op je telefoon)."
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/steun_openen:
+    post:
+      operationId: steun_openen
+      summary: "Open Steun Gamekings (Premium en merch via QR)."
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/nieuwslezer_openen:
+    post:
+      operationId: nieuwslezer_openen
+      summary: "Open de pixel-nieuwslezer: de nieuwste nieuwskoppen van gamekings.tv in tekstballonnen."
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/nieuws_volgende:
+    post:
+      operationId: nieuws_volgende
+      summary: "Volgende nieuwskop in de nieuwslezer."
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/nieuws_vorige:
+    post:
+      operationId: nieuws_vorige
+      summary: "Vorige nieuwskop in de nieuwslezer."
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/nieuws_lezen:
+    post:
+      operationId: nieuws_lezen
+      summary: "Open het nieuwsbericht dat de nieuwslezer nu toont, in de leesweergave van de app."
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/artikel_video:
+    post:
+      operationId: artikel_video
+      summary: "Speel de video van het open artikel af in de eigen speler (Vault-video's in de gekozen speler)."
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                yt: { type: string, description: "YouTube-id van een video in de tekst; leeg = de video van het artikel zelf (tekst)" }
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/artikel_links:
+    post:
+      operationId: artikel_links
+      summary: "Open de koppelingen uit het artikel."
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/artikel_qr:
+    post:
+      operationId: artikel_qr
+      summary: "Toon in het artikelscherm de QR om het artikel op je telefoon te lezen."
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/menu_openen:
+    post:
+      operationId: menu_openen
+      summary: "Open een sectie of lijst."
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                menu: { type: string, description: "naam (tekst)" }
+              required: [menu]
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/zet_taal:
+    post:
+      operationId: zet_taal
+      summary: "Kies taal."
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                taal: { type: string, description: "taal (keuze)", enum: ["nl", "en", "ja"] }
+              required: [taal]
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/zet_blip:
+    post:
+      operationId: zet_blip
+      summary: "Geluid bij Riffs antwoord."
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                aan: { type: string, description: "aan of uit (aan_uit)" }
+              required: [aan]
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/zet_rijen:
+    post:
+      operationId: zet_rijen
+      summary: "Wijzig een rij of herstel de standaard."
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                rij: { type: string, description: "naam (tekst)" }
+                bewerking: { type: string, description: "wijziging (keuze)", enum: ["aan", "uit", "omhoog", "omlaag", "herstel"] }
+              required: [rij, bewerking]
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/zet_speler:
+    post:
+      operationId: zet_speler
+      summary: "Met welke app Vault- en YouTube-video's spelen."
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                speler: { type: string, description: "youtube, in_app of een app-pakketnaam (keuze)", enum: ["youtube", "in_app"] }
+              required: [speler]
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/grap_tonen:
+    post:
+      operationId: grap_tonen
+      summary: "Toon de disclaimer (eerste keer openen)."
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/grap_gezien:
+    post:
+      operationId: grap_gezien
+      summary: "Markeer de disclaimer als gezien (knop Prima); hij komt niet meer vanzelf."
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/speler_kiezen:
+    post:
+      operationId: speler_kiezen
+      summary: "Open de keuze met welke app YouTube-video's spelen."
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/icoon_kiezen:
+    post:
+      operationId: icoon_kiezen
+      summary: "Open de keuze voor het app-icoon."
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/zet_volgende_auto:
+    post:
+      operationId: zet_volgende_auto
+      summary: "Volgende aflevering automatisch starten (na 10 s aftellen)."
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                aan: { type: string, description: "aan of uit (aan_uit)" }
+              required: [aan]
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/zet_artikel_zoom:
+    post:
+      operationId: zet_artikel_zoom
+      summary: "Tekstgrootte van nieuwsartikels op de tv, in procent (80–220)."
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                procent: { type: string, description: "80 tot 220 (getal)" }
+              required: [procent]
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/zet_spoelstap:
+    post:
+      operationId: zet_spoelstap
+      summary: "Spoelstap links/rechts in seconden."
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                seconden: { type: string, description: "stap (keuze)", enum: ["10", "15", "30"] }
+              required: [seconden]
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/zet_sync:
+    post:
+      operationId: zet_sync
+      summary: "Kijkstand gelijk houden met de andere tv's."
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                aan: { type: string, description: "aan of uit (aan_uit)" }
+              required: [aan]
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/zet_live_melding:
+    post:
+      operationId: zet_live_melding
+      summary: "LIVE-banner tonen als Gamekings live is."
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                aan: { type: string, description: "aan of uit (aan_uit)" }
+              required: [aan]
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/zet_live_bron:
+    post:
+      operationId: zet_live_bron
+      summary: "Waar je de livestream kijkt."
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                bron: { type: string, description: "youtube of twitch (keuze)", enum: ["youtube", "twitch"] }
+              required: [bron]
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/zet_auto_update:
+    post:
+      operationId: zet_auto_update
+      summary: "Automatisch op updates letten (hooguit één keer per dag)."
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                aan: { type: string, description: "aan of uit (aan_uit)" }
+              required: [aan]
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/zet_icoon:
+    post:
+      operationId: zet_icoon
+      summary: "Kies het app-icoon (huidig of een oud Gamekings-logo)."
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                icoon: { type: string, description: "icoon-id (keuze)", enum: ["blok", "huidig", "blokgeel", "script"] }
+              required: [icoon]
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/youtube_extern:
+    post:
+      operationId: youtube_extern
+      summary: "Open de video in YouTube als de interne speler niet laadt."
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/youtube_like:
+    post:
+      operationId: youtube_like
+      summary: "Like of haal like weg bij een Vault-video op YouTube."
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                video: { type: string, description: "YouTube video-id (tekst)" }
+              required: [video]
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/youtube_login_opnieuw:
+    post:
+      operationId: youtube_login_opnieuw
+      summary: "Vraag een nieuwe YouTube-koppelcode aan."
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/zet_vault_rijen:
+    post:
+      operationId: zet_vault_rijen
+      summary: "Vault-rij op het startscherm tonen."
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                aan: { type: string, description: "aan of uit (aan_uit)" }
+              required: [aan]
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/update_controleren:
+    post:
+      operationId: update_controleren
+      summary: "Kijk nu of er een nieuwe versie is."
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/update_installeren:
+    post:
+      operationId: update_installeren
+      summary: "Download de nieuwe versie en open de vraag Installeren."
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/diagnose_delen:
+    post:
+      operationId: diagnose_delen
+      summary: "Maak een diagnose (logboek, versie, tv, netwerk; geheimen gemaskeerd) en toon de QR."
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/diagnose_bewaren:
+    post:
+      operationId: diagnose_bewaren
+      summary: "Bewaar de diagnose als bestand op de tv."
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/kijkstand_nu_syncen:
+    post:
+      operationId: kijkstand_nu_syncen
+      summary: "Haal en stuur de kijkstand nu."
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/ai_koppelcode:
+    post:
+      operationId: ai_koppelcode
+      summary: "Zet de lokale API aan en toon een koppelcode voor je AI-assistent."
+      responses: { '200': { description: ok }, '400': { description: error with reason } }
+  /actie/ai_ontkoppelen:
+    post:
+      operationId: ai_ontkoppelen
+      summary: "Zet de lokale API uit en vergeet alle koppelingen."
+      responses: { '200': { description: ok }, '400': { description: error with reason } }

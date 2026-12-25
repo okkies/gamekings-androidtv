@@ -1,0 +1,38 @@
+[
+  {
+    "naam": "Kevin van Wonderen",
+    "kanaal": "https://www.twitch.tv/kevinvwonderen",
+    "foto": "https://static-cdn.jtvnw.net/jtv_user_pictures/f61e1918-aab5-4001-b21d-d153e8c5da99-profile_image-300x300.png",
+    "bron": "https://www.twitch.tv/kevinvwonderen/about"
+  },
+  {
+    "naam": "Jasper Staal",
+    "kanaal": "https://www.twitch.tv/gkjasper",
+    "foto": "https://static-cdn.jtvnw.net/jtv_user_pictures/e62250be-756e-44f1-98ea-2eb022c607a7-profile_image-300x300.png",
+    "bron": "https://www.twitch.tv/gkjasper/about"
+  },
+  {
+    "naam": "Richard 'Skate' Simon",
+    "kanaal": "https://www.twitch.tv/skate",
+    "foto": "https://static-cdn.jtvnw.net/jtv_user_pictures/234f429f-6cd8-4092-b45e-7d026debb702-profile_image-300x300.jpeg",
+    "bron": "https://www.twitch.tv/skate/about"
+  },
+  {
+    "naam": "Koos Mooten",
+    "kanaal": "https://www.twitch.tv/koosgk",
+    "foto": "https://static-cdn.jtvnw.net/jtv_user_pictures/bf8fa691-32d8-4553-92db-0d7867ea8d1e-profile_image-300x300.png",
+    "bron": "https://www.twitch.tv/koosgk/about"
+  },
+  {
+    "naam": "Shelly van Seventer",
+    "kanaal": "https://www.twitch.tv/shelly",
+    "foto": "https://static-cdn.jtvnw.net/jtv_user_pictures/65117356-ca12-4c9d-8b23-fe5d3abe0291-profile_image-300x300.png",
+    "bron": "https://www.twitch.tv/shelly/about"
+  },
+  {
+    "naam": "Shanna Nina",
+    "kanaal": "https://www.twitch.tv/shannanina",
+    "foto": "https://static-cdn.jtvnw.net/jtv_user_pictures/shannanina-profile_image-47047e76b724fcb6-300x300.jpeg",
+    "bron": "https://www.twitch.tv/shannanina/about"
+  }
+]

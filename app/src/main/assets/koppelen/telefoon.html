@@ -1,0 +1,90 @@
+<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>Gamekings</title>
+<style>
+@font-face{font-family:Archivo;src:url(data:font/ttf;base64,/*ARCHIVO*/) format("truetype")}
+@font-face{font-family:League;src:url(data:font/ttf;base64,/*LEAGUE*/) format("truetype")}
+*{box-sizing:border-box}
+body{margin:auto;background:#111;color:#fafafa;font:17px/1.45 Archivo,sans-serif;max-width:560px;padding:18px}
+header,h2,button,a{font:26px/1.1 League,sans-serif;text-transform:uppercase}
+strong,h2,#msg{color:#ecc510}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0}
+button,input,select,a{appearance:none;padding:8px 12px;border:0;border-radius:0;width:100%;margin:6px 0;min-height:40px}
+input,select{font:inherit;color-scheme:dark;background:#404040;color:#fff;border-bottom:4px solid #222}
+select{appearance:auto;cursor:pointer}
+option{background:#222;color:white}
+input::placeholder{color:#ddd}
+button,a{display:block;text-align:center;text-decoration:none;background:#404040;color:white;border-bottom:4px solid #222;cursor:pointer;font-size:22px}
+nav button{width:auto;font-size:20px;margin:0}
+form button,a,nav button[aria-current=true],button:focus,a:focus{background:#ecc510;color:#111;border-color:#b3960e}
+:focus-visible{outline:3px solid white;outline-offset:2px}
+p{white-space:pre-wrap;overflow-wrap:anywhere}
+section{padding:4px 16px 16px;background:#1b1b1b;border-top:2px solid #ecc510}
+article{border-top:1px solid #444;padding:12px 0}
+</style>
+<header><span>Bediening voor de Gamekings-app op je tv</span></header><strong id="toestel"></strong><nav></nav><p role="status" id="msg"></p>
+<section id="reacties"><h2>Reageren</h2><p id="titel"></p><a id="link" rel="noreferrer noopener" target="_blank">Reageer of stem op Gamekings</a><div id="posts"></div></section>
+<section id="zoeken"><h2>Zoeken</h2><form><input name="q" required maxlength="500" placeholder="Titel of programma"><button>Zoek op tv</button></form></section>
+<section id="vraag"><h2>Vraag het Gamekings</h2><form><input name="q" required maxlength="500" placeholder="Je vraag voor Riff"><button>Op tv invullen</button></form></section>
+<section id="account"><h2>Account</h2><form><label>E-mail of gebruikersnaam<input name="naam" autocomplete="username" required></label><label>Wachtwoord<input type="password" name="wachtwoord" autocomplete="current-password" required></label><button>Inloggen op de tv</button></form></section>
+<section id="koppelingen"><h2>Koppelingen</h2><p>Gebruik alleen een gratis account zonder facturering. Zet de functie daarna aan op de tv.</p><form autocomplete="off"><label id="cf">Cloudflare-nummer<input name="nummer" pattern="[A-Fa-f0-9]{32}"></label><label><span id="dienst"></span><input type="password" name="waarde" required pattern="[A-Za-z0-9_\-]{20,200}"></label><button>Bewaar op de tv</button></form></section>
+<section id="instellingen"><h2>Instellingen</h2><label>Taal<select id="taal"><option value="nl">Nederlands</option><option value="en">English</option><option value="ja">Kengo</option></select></label>
+<label>Spoelstap<select id="seconden"><option value="10">10 s</option><option value="15">15 s</option><option value="30">30 s</option></select></label>
+<label>Riff-geluid<select id="aan"><option value="Aan">Aan</option><option value="Uit">Uit</option></select></label></section>
+<section id="diagnose"><h2>Diagnose</h2><p id="log"></p></section>
+<footer><p>Onofficiële app, niet van Gamekings</p><a href="https://www.gamekings.tv/" rel="noreferrer noopener" target="_blank">gamekings.tv ↗</a></footer>
+<script>/*SJCL*/</script><script>
+(()=>{
+const taal="/*TAAL*/",labels={
+'Bediening voor de Gamekings-app op je tv':['Control the Gamekings app on your TV','テレビのGamekingsアプリを操作'],
+'Onofficiële app, niet van Gamekings':['Unofficial app, independent of Gamekings','Gamekings公式ではない非公式アプリです'],
+'Account':['Account','アカウント'],'Reageren':['Comments','コメント'],'Zoeken':['Search','検索'],'Instellingen':['Settings','設定'],'Diagnose':['Diagnostics','診断'],
+'Vraag het Gamekings':['Ask Gamekings','Gamekingsに質問'],'Koppelingen':['Connections','連携'],'E-mail of gebruikersnaam':['Email or username','メールまたはユーザー名'],'Wachtwoord':['Password','パスワード'],
+'Inloggen op de tv':['Sign in on TV','テレビにログイン'],'Zoek op tv':['Search on TV','テレビで検索'],'Op tv invullen':['Fill in on TV','テレビで入力'],'Titel of programma':['Title or show','タイトルまたは番組'],
+'Je vraag voor Riff':['Ask Riff','Riffへの質問'],'Reageer of stem op Gamekings':['Comment or vote on Gamekings','Gamekingsでコメント・投票'],'Taal':['Language','言語'],'Spoelstap':['Skip interval','スキップ間隔'],
+'Riff-geluid':['Riff sound','Riffの音'],'Aan':['On','オン'],'Uit':['Off','オフ'],'Bewaar op de tv':['Save on TV','テレビに保存'],'Cloudflare-nummer':['Cloudflare number','Cloudflare番号'],
+'Gebruik alleen een gratis account zonder facturering. Zet de functie daarna aan op de tv.':['Use a free account without billing. Then enable the feature on TV.','課金のない無料アカウントを使用し、テレビで機能を有効にしてください。'],
+'Controleer je invoer en scan zo nodig de code opnieuw.':['Check your input and scan again if needed.','入力を確認して再スキャンしてください。'],
+'Gelukt. Kijk op je tv.':['Done. Check your TV.','完了。テレビをご確認ください。'],'Open een aflevering op de tv.':['Open an episode on TV.','テレビでエピソードを開いてください。']};
+document.documentElement.lang=taal;
+const tr=t=>labels[t]?.[{en:0,ja:1}[taal]]||t;
+const loper=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+while(loper.nextNode()){const n=loper.currentNode;if(n.parentNode.nodeName!=='SCRIPT')n.nodeValue=tr(n.nodeValue)}
+document.querySelectorAll('input[placeholder]').forEach(i=>i.placeholder=tr(i.placeholder));
+const [plek,sleutel]=location.hash.slice(1).split('.'), el=id=>document.getElementById(id),msg=el('msg');
+history.replaceState(null,'',location.pathname);
+const b64=sjcl.codec.base64,u=sjcl.codec.utf8String,aes=new sjcl.cipher.aes(b64.toBits(sleutel));
+async function tv(op,data={}){
+ const iv=Array.from(crypto.getRandomValues(new Int32Array(3)));
+ const pakket=sjcl.mode.gcm.encrypt(aes,u.toBits(JSON.stringify({op,...data})),iv,[],128);
+ const res=await fetch('/telefoon',{method:'POST',cache:'no-store',body:b64.fromBits(iv.concat(pakket))});
+ if(!res.ok)throw Error();
+ const b=b64.toBits(await res.text()),r=JSON.parse(u.fromBits(sjcl.mode.gcm.decrypt(aes,b.slice(3),b.slice(0,3),[],128)));
+ if(r.fout)throw Error();return r
+}
+const koppel=['merch','gemini'].includes(plek);
+el('cf').hidden=plek!=='merch';el('dienst').textContent=plek==='merch'?'Cloudflare-sleutel':'Gemini-sleutel';
+let actief=koppel?'koppelingen':plek;
+function toon(id){actief=id;document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==id);document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.id===id))}
+function fout(){msg.textContent=tr('Controleer je invoer en scan zo nodig de code opnieuw.')}
+async function status(eerste=false){
+ const r=await tv('status');
+ if(eerste){
+ el("toestel").textContent=r.tv||"";
+ for(const s of document.querySelectorAll('section')){
+ if((s.id==='vraag'&&!r.vraag)||(['diagnose','account','koppelingen'].includes(s.id)&&s.id!==actief))continue;
+ const b=document.createElement('button');b.textContent=s.querySelector('h2').textContent;b.dataset.id=s.id;b.onclick=()=>toon(s.id);document.querySelector('nav').append(b)}
+ toon(actief);el('taal').value=r.taal;el('seconden').value=r.spoel;el('aan').value=r.blip?'Aan':'Uit';
+ if(plek==='diagnose')el('log').textContent=(await tv('diagnose')).tekst
+ }
+ el('titel').textContent=r.titel||tr('Open een aflevering op de tv.');
+ el('link').style.display=r.link?'block':'none';if(r.link)el('link').href=r.link;
+ el('posts').replaceChildren();for(const p of r.reacties||[]){const node=document.createElement('article');node.textContent=p.auteur+' · ▲ '+p.likes+' — '+p.tekst;el('posts').append(node)}
+}
+document.querySelectorAll('form').forEach(f=>f.onsubmit=async e=>{
+ e.preventDefault();const d=Object.fromEntries(new FormData(f));if(d.nummer)d.waarde=d.nummer+':'+d.waarde;delete d.nummer;
+ try{await tv(actief==='koppelingen'?plek:actief,d);f.reset();msg.textContent=tr('Gelukt. Kijk op je tv.')}catch{fout()}
+});
+document.querySelectorAll('select').forEach(s=>s.onchange=()=>tv('instellingen',{veld:s.id,waarde:s.value.toLowerCase()}).catch(fout));
+toon(actief);status(true).catch(fout);setInterval(()=>{if(!document.hidden&&actief==='reacties')status().catch(fout)},10000)
+})();
+</script></html>
